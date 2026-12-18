@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <link rel="stylesheet" href="./bootstrap-5.3.8-dist/css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./pages.css">
+    <title>CART - STRAY</title>
+</head>
+<body class="stray-page">
+
+    <nav>
+        <div class="d-flex justify-content-between align-items-center position-fixed w-100 p-3 pb-1 ps-5 pe-5 z-3 nav-color">
+            <div class="nav-logo"><a href="index.html"><img src="./main-img/stray-logo.png" alt="STRAY" class="w-100"></a></div>
+            <div>
+                <ul class="list-unstyled d-flex gap-5 justify-content-center align-items-center mb-0">
+                    <li class="nav-menu hide"><a class="text-decoration-none" href="index.html#collection">COLLECTION Ⓞ </a></li>
+                    <li class="nav-menu hide"><a class="text-decoration-none" href="shop.html">SHOP Ⓞ </a></li>
+                    <li class="nav-menu hide"><a class="text-decoration-none" href="index.html#TESTIMONIALS">ABOUT Ⓞ </a></li>
+                    <li class="nav-menu hide"><a class="text-decoration-none" href="index.html#lookbook">LOOKBOOK Ⓞ </a></li>
+                    <li class="nav-menu hide"><a class="text-decoration-none" href="index.html">CONTACT Ⓞ </a></li>
+                </ul>
+            </div>
+            <div>
+                <ul class="list-unstyled d-flex gap-4 justify-content-center align-items-center mb-0">
+                    <li class="nav-menu"><a class="text-decoration-none text-white" href="shop.html" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></a></li>
+                    <li class="nav-menu"><a class="text-decoration-none text-white" href="cart.html"><i class="fa-solid fa-bag-shopping"></i></a></li>
+                    <li class="nav-menu hide"><a class="text-decoration-none text-white" href="#" aria-label="Account"><i class="fa-regular fa-user"></i></a></li>
+                    <li onclick="toggleSidebar()" class="sidebar-tab"><i class="fa-solid fa-bars fs-5 mt-2 text-white"></i></li>
+                </ul>
+                <ul class="list-unstyled gap-3 p-3 mb-0 sidebar">
+                    <li class="nav-menu"><a class="text-decoration-none" href="index.html#collection">COLLECTION Ⓞ </a></li>
+                    <li class="nav-menu"><a class="text-decoration-none" href="shop.html">SHOP Ⓞ </a></li>
+                    <li class="nav-menu"><a class="text-decoration-none" href="index.html#TESTIMONIALS">ABOUT Ⓞ </a></li>
+                    <li class="nav-menu"><a class="text-decoration-none" href="index.html#lookbook">LOOKBOOK Ⓞ </a></li>
+                    <li class="nav-menu"><a class="text-decoration-none" href="index.html">CONTACT Ⓞ </a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-wrap">
+        <p class="page-eyebrow">[ YOUR BAG ]</p>
+        <h1 class="page-title">CART <span id="cart-title-count" class="text-secondary fs-4"></span></h1>
+
+        <!-- empty state -->
+        <div id="cart-empty" class="empty-state d-none">
+            <i class="fa-solid fa-bag-shopping fs-1 mb-3"></i>
+            <p class="fs-5 fw-bold mb-1">YOUR CART IS EMPTY</p>
+            <p class="text-secondary mb-4">Built for the stray. Find your piece.</p>
+            <a href="shop.html" class="btn-stray btn-auto">SHOP THE COLLECTION</a>
+        </div>
+
+        <!-- cart with items -->
+        <div id="cart-filled" class="row g-4 g-lg-5 d-none">
+            <div class="col-lg-8">
+                <div class="panel mb-2">
+                    <p id="ship-msg" class="mb-2 fs-12"></p>
+                    <div class="ship-meter"><div id="ship-bar" style="width:0%"></div></div>
+                </div>
+                <div id="cart-lines"></div>
+                <button type="button" id="clear-cart" class="remove-btn mt-3">CLEAR CART</button>
+            </div>
+
+            <div class="col-lg-4">
+                <aside class="panel summary-sticky">
+                    <p class="page-eyebrow mb-3">ORDER SUMMARY</p>
+                    <div class="sum-row"><span>SUBTOTAL</span><span id="s-sub"></span></div>
+                    <div class="sum-row" id="s-disc-row"><span>DISCOUNT <small id="s-code" class="text-secondary"></small></span><span id="s-disc"></span></div>
+                    <div class="sum-row"><span>SHIPPING</span><span id="s-ship"></span></div>
+                    <div class="sum-row sum-total"><span>TOTAL</span><span id="s-total"></span></div>
+
+                    <form id="promo-form" class="d-flex gap-2 mt-4" novalidate>
+                        <input id="promo-input" type="text" class="form-control" placeholder="PROMO CODE" aria-label="Promo code" autocomplete="off">
+                        <button type="submit" class="btn-stray-outline w-auto">APPLY</button>
+                    </form>
+                    <p id="promo-msg" class="fs-12 mt-2 mb-0 text-secondary">TRY THE CODE STRAY10</p>
+
+                    <a href="checkout.html" class="btn-stray mt-4">CHECKOUT</a>
+                    <a href="shop.html" class="btn-stray-outline mt-2">CONTINUE SHOPPING</a>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-black page-footer">
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="text-white fs-5">STRAY</div>
+            <div class="text-white footer-rights">©2025 STRAY. ALL RIGHTS RESERVED</div>
+            <div class="text-white footer-rights-sm">©2025 STRAY. ALL RIGHTS RESERVED</div>
+            <div>
+                <ul class="d-flex justify-content-between align-items-center list-unstyled text-white gap-2 mb-0">
+                    <li><i class="fa-brands fa-instagram text-white curs-point"></i></li>
+                    <li><i class="fa-brands fa-facebook-f text-white curs-point"></i></li>
+                    <li><i class="fa-brands fa-twitter text-white curs-point"></i></li>
+                    <li><i class="fa-brands fa-tiktok text-white curs-point"></i></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./cart.js"></script>
+    <script>
+    (function () {
+      const emptyEl = document.getElementById("cart-empty");
+      const filledEl = document.getElementById("cart-filled");
+      const linesEl = document.getElementById("cart-lines");
+      const promoForm = document.getElementById("promo-form");
+      const promoInput = document.getElementById("promo-input");
+      const promoMsg = document.getElementById("promo-msg");
+
+      function lineHTML(i) {
+        const p = findProduct(i.id);
+        return '' +
+          '<div class="cart-item" data-id="' + p.id + '" data-size="' + i.size + '">' +
+            '<img src="' + p.img + '" alt="' + p.name + '">' +
+            '<div class="cart-item-body">' +
+              '<div>' +
+                '<p class="mb-0 fs-12 text-secondary">' + p.brand + '</p>' +
+                '<p class="mb-1 product-name">' + p.name + '</p>' +
+                '<div class="d-flex align-items-center gap-2 fs-12 text-secondary">' +
+                  '<div class="' + p.colorClass + '"></div>' + p.color + ' \u00B7 SIZE ' + i.size +
+                '</div>' +
+                '<div class="d-flex align-items-center gap-3 mt-3">' +
+                  '<div class="qty">' +
+                    '<button type="button" data-action="dec" aria-label="Decrease quantity">\u2212</button>' +
+                    '<span>' + i.qty + '</span>' +
+                    '<button type="button" data-action="inc" aria-label="Increase quantity"' + (i.qty >= MAX_QTY ? " disabled" : "") + '>+</button>' +
+                  '</div>' +
+                  '<button type="button" class="remove-btn" data-action="remove">REMOVE</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="cart-item-price">' +
+                '<p class="mb-0 fw-bold fs-5">' + money(p.price * i.qty) + '</p>' +
+                (i.qty > 1 ? '<p class="mb-0 fs-12 text-secondary">' + money(p.price) + ' each</p>' : "") +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      }
+
+      function render() {
+        const items = Cart.items();
+        emptyEl.classList.toggle("d-none", items.length > 0);
+        filledEl.classList.toggle("d-none", items.length === 0);
+        document.getElementById("cart-title-count").textContent = items.length ? "(" + Cart.count() + ")" : "";
+        if (!items.length) return;
+
+        linesEl.innerHTML = items.map(lineHTML).join("");
+
+        const t = Cart.totals();
+        document.getElementById("s-sub").textContent = money(t.subtotal);
+        document.getElementById("s-disc-row").classList.toggle("d-none", t.discount === 0);
+        document.getElementById("s-disc").textContent = "-" + money(t.discount);
+        document.getElementById("s-code").textContent = t.promo ? "(" + t.promo + ")" : "";
+        document.getElementById("s-ship").textContent = t.shipping === 0 ? "FREE" : money(t.shipping);
+        document.getElementById("s-total").textContent = money(t.total);
+
+        const pct = Math.min(100, (t.afterDiscount / FREE_SHIPPING_AT) * 100);
+        document.getElementById("ship-bar").style.width = pct + "%";
+        document.getElementById("ship-msg").textContent = t.remainingForFreeShipping > 0
+          ? "ADD " + money(t.remainingForFreeShipping) + " MORE FOR FREE SHIPPING"
+          : "YOU'VE UNLOCKED FREE SHIPPING";
+      }
+
+      linesEl.addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        const row = btn.closest(".cart-item");
+        const id = row.dataset.id;
+        const size = row.dataset.size;
+        const line = Cart.items().find(function (i) { return i.id === id && i.size === size; });
+        if (!line) return;
+
+        if (btn.dataset.action === "inc") Cart.setQty(id, size, line.qty + 1);
+        if (btn.dataset.action === "dec") Cart.setQty(id, size, line.qty - 1);   // 0 removes the line
+        if (btn.dataset.action === "remove") Cart.remove(id, size);
+        render();
+      });
+
+      document.getElementById("clear-cart").addEventListener("click", function () {
+        if (window.confirm("Remove everything from your cart?")) {
+          Cart.clear();
+          render();
+        }
+      });
+
+      promoForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const result = Cart.setPromo(promoInput.value);
+        promoMsg.className = "fs-12 mt-2 mb-0 " + (result === "invalid" ? "msg-err" : "msg-ok");
+        promoMsg.textContent =
+          result === "applied" ? "CODE APPLIED \u2014 10% OFF" :
+          result === "cleared" ? "CODE REMOVED" :
+          "THAT CODE DOESN'T WORK";
+        render();
+      });
+
+      promoInput.value = Cart.promo();
+      window.onCartChange = render;     // another tab changed the cart
+      render();
+    })();
+    </script>
+</body>
+</html>
