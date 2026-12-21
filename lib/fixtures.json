@@ -1,0 +1,102 @@
+[
+ {
+  "id": "p1",
+  "brand": "AURORA STRAY",
+  "name": "BLACK HENLEY TEE",
+  "price": 99,
+  "image": "/products/tee1.webp",
+  "category": "TEES",
+  "color": "BLACK",
+  "colorClass": "black"
+ },
+ {
+  "id": "p2",
+  "brand": "AURORA STRAY",
+  "name": "GRAY HENLEY TEE",
+  "price": 99,
+  "image": "/products/tee2.webp",
+  "category": "TEES",
+  "color": "GRAY",
+  "colorClass": "gray"
+ },
+ {
+  "id": "p3",
+  "brand": "STRAY B",
+  "name": "BLACK BASIC TEE",
+  "price": 79,
+  "image": "/products/tee3.webp",
+  "category": "TEES",
+  "color": "BLACK",
+  "colorClass": "black"
+ },
+ {
+  "id": "p4",
+  "brand": "AURORA BLACK",
+  "name": "BLACK PUFFER JACKET",
+  "price": 199,
+  "image": "/products/j1.webp",
+  "category": "JACKETS",
+  "color": "BLACK",
+  "colorClass": "black"
+ },
+ {
+  "id": "p5",
+  "brand": "AURORA SILVER",
+  "name": "SILVER PUFFER JACKET",
+  "price": 199,
+  "image": "/products/j2.webp",
+  "category": "JACKETS",
+  "color": "SILVER",
+  "colorClass": "silver"
+ },
+ {
+  "id": "p6",
+  "brand": "AURORA CAMEL LEATHER",
+  "name": "LEATHER JACKET",
+  "price": 259,
+  "image": "/products/j3.webp",
+  "category": "JACKETS",
+  "color": "CAMEL",
+  "colorClass": "camel"
+ },
+ {
+  "id": "p7",
+  "brand": "AURORA CAMEL LEATHER",
+  "name": "LEATHER JACKET",
+  "price": 259,
+  "image": "/products/j4.webp",
+  "category": "JACKETS",
+  "color": "BLACK",
+  "colorClass": "black"
+ },
+ {
+  "id": "p8",
+  "brand": "AURORA SWEATS",
+  "name": "GRAY SWEATPANTS",
+  "price": 89,
+  "image": "/products/p1.webp",
+  "category": "PANTS",
+  "color": "GRAY",
+  "colorClass": "gray"
+ },
+ {
+  "id": "p9",
+  "brand": "AURORA SWEATS",
+  "name": "BLACK SWEATPANTS",
+  "price": 89,
+  "image": "/products/tee2.webp",
+  "category": "PANTS",
+  "color": "BLACK",
+  "colorClass": "black"
+ },
+ {
+  "id": "p10",
+  "brand": "AURORA SWEATS",
+  "name": "CAMEO SWEATPANTS",
+  "price": 89,
+  "image": "/products/tee3.webp",
+  "category": "PANTS",
+  "color": "CAMEO",
+  "colorClass": "cameo"
+ }
+]
